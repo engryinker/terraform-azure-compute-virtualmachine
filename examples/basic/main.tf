@@ -7,9 +7,11 @@ module "compute-virtualmachine" {
 
   resource_group_name = "rg-example"
   location            = "eastus"
-  tags = {
-    environment = "dev"
-  }
+
+  workload    = "example"
+  env         = "dev"
+  owner       = "cloud-ops@copeland.com"
+  cost_center = "CC-7200"
 
   virtual_machines = {} # see README Inputs table / upstream module docs for the per-entry schema
 }

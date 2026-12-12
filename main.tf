@@ -7,10 +7,10 @@ module "virtual_machine" {
   version  = "0.21.0"
   for_each = var.virtual_machines
 
-  name                                                   = each.value.name
+  name                                                   = local.virtual_machines_names[each.key]
   location                                               = var.location
   resource_group_name                                    = var.resource_group_name
-  tags                                                   = coalesce(each.value.tags, var.tags)
+  tags                                                   = local.virtual_machines_tags[each.key]
   enable_telemetry                                       = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   zone                                                   = each.value.zone
   boot_diagnostics_storage_account_uri                   = each.value.boot_diagnostics_storage_account_uri
